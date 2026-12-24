@@ -1,0 +1,657 @@
+{
+  "schema": 1,
+  "suite": "eikopixel-png-testsuite",
+  "oracle": {
+    "generator": "script/generate-synthetic.py",
+    "spec": "ISO/IEC 15948 (PNG) and the APNG 1.0 specification"
+  },
+  "fixtures": {
+    "synthetic/ancillary-chunks.png": {
+      "sha256": "5cb356f37fb138bfa0a9df2b22b1aa93df5eafb854ecb0ff9f5242d22056554f",
+      "size": 282,
+      "status": "ok",
+      "width": 4,
+      "height": 4,
+      "bit_depth": 8,
+      "color_type": 2,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "gAMA",
+        "cHRM",
+        "bKGD",
+        "pHYs",
+        "tEXt",
+        "tIME",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/apng-2frames.png": {
+      "sha256": "9ab6bfaa741994cc6019e60d76a7f3ff519eea4880056ea1102d37e498f00422",
+      "size": 277,
+      "status": "ok",
+      "width": 4,
+      "height": 4,
+      "bit_depth": 8,
+      "color_type": 6,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "acTL",
+        "fcTL",
+        "IDAT",
+        "fcTL",
+        "fdAT",
+        "IEND"
+      ],
+      "frames": 2,
+      "plays": 0
+    },
+    "synthetic/apng-actl-after-idat.png": {
+      "sha256": "37fb8384e70c7c9f3e59791499c9674f1fd4b6e460d19b5c2e433570a8c65c5a",
+      "size": 156,
+      "status": "error",
+      "error": "apng_actl_after_idat"
+    },
+    "synthetic/apng-frame-count-mismatch.png": {
+      "sha256": "b7a37f9c2e6211497e1b52e1502da8776943b2d6f307c8c2503eca4a55ca2afb",
+      "size": 277,
+      "status": "error",
+      "error": "apng_frame_count_mismatch"
+    },
+    "synthetic/apng-missing-actl.png": {
+      "sha256": "3df97a94017226a5c6c345c6999ea0a527437bc217fa008fc883c7f88cf62de2",
+      "size": 174,
+      "status": "error",
+      "error": "apng_missing_actl"
+    },
+    "synthetic/apng-poster-2frames.png": {
+      "sha256": "9ac73695d6f79c45c4e022392b1abd240ed064b8105b28fad069e9d27ff792eb",
+      "size": 372,
+      "status": "ok",
+      "width": 4,
+      "height": 4,
+      "bit_depth": 8,
+      "color_type": 6,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "acTL",
+        "IDAT",
+        "fcTL",
+        "fdAT",
+        "fcTL",
+        "fdAT",
+        "IEND"
+      ],
+      "frames": 2,
+      "plays": 3
+    },
+    "synthetic/apng-sequence-order.png": {
+      "sha256": "19ed7a1f5d0f2d7e2fd254efd0a0d9ef483aede7988cbcd2ef3e0e76794ccca4",
+      "size": 277,
+      "status": "error",
+      "error": "apng_sequence_order"
+    },
+    "synthetic/bad-chunk-length.png": {
+      "sha256": "0163aa84f300def85b3515101f8a322ce9d1d4ccc59253a596d9d795e2386ee2",
+      "size": 41,
+      "status": "error",
+      "error": "chunk_length_limit"
+    },
+    "synthetic/bad-chunk-type.png": {
+      "sha256": "d338b9f736bdd007d3beecfa95ca02db60e443713a42caf954e0748947697081",
+      "size": 84,
+      "status": "error",
+      "error": "bad_chunk_type"
+    },
+    "synthetic/bad-crc-idat.png": {
+      "sha256": "829470fd61950b2b70c3d6193873e61cdf8430e447872e4600035a9204923bf0",
+      "size": 72,
+      "status": "error",
+      "error": "bad_crc"
+    },
+    "synthetic/bad-signature.png": {
+      "sha256": "3d62c14bea778cd0f8d7f3f9b60cd5fa6c45f586f21fa6bb91c2448a9c3fe042",
+      "size": 72,
+      "status": "error",
+      "error": "bad_signature"
+    },
+    "synthetic/bad-zlib.png": {
+      "sha256": "202ad3c3248207627a6a086af3cbe92f7c37c00c5d575b0bb442b7eefb1a73ca",
+      "size": 61,
+      "status": "error",
+      "error": "bad_zlib"
+    },
+    "synthetic/deflate-compressed.png": {
+      "sha256": "316a5fc1525b5d6f9a27bc9651ff77229bbf7224acbd10142096cee03001592a",
+      "size": 407,
+      "status": "ok",
+      "width": 16,
+      "height": 16,
+      "bit_depth": 8,
+      "color_type": 2,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/grey-16bit.png": {
+      "sha256": "edb91d75b049511b0171259d9c9e59ae3a9979a31a7495eb0f390dd2892cb2c6",
+      "size": 78,
+      "status": "ok",
+      "width": 2,
+      "height": 2,
+      "bit_depth": 16,
+      "color_type": 0,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/grey-1bit.png": {
+      "sha256": "c5273b88878f6d9b2df7b13c3dd67d05029693b597df5a0f7c3aba35b650e7ab",
+      "size": 72,
+      "status": "ok",
+      "width": 8,
+      "height": 2,
+      "bit_depth": 1,
+      "color_type": 0,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/grey-2bit.png": {
+      "sha256": "ae980f684c95da59da9a8b2fabd11271bc2e2b52340a0c2a6e5c4e820b75be96",
+      "size": 72,
+      "status": "ok",
+      "width": 4,
+      "height": 2,
+      "bit_depth": 2,
+      "color_type": 0,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/grey-4bit.png": {
+      "sha256": "dad21c26d08c91c8516c2177b2fd4868ad86f96a6cc79b3398558d65bade95bf",
+      "size": 74,
+      "status": "ok",
+      "width": 4,
+      "height": 2,
+      "bit_depth": 4,
+      "color_type": 0,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/grey-8bit.png": {
+      "sha256": "59ffe3fd2503f9b9e10eaf1d1282f1807e46d9a78c57c01db530cdb88c48db35",
+      "size": 88,
+      "status": "ok",
+      "width": 4,
+      "height": 4,
+      "bit_depth": 8,
+      "color_type": 0,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/grey-alpha-16bit.png": {
+      "sha256": "e84737043c33707e06c7a3c10778125b88280b98fda56f9ad9f675754930dd4f",
+      "size": 86,
+      "status": "ok",
+      "width": 2,
+      "height": 2,
+      "bit_depth": 16,
+      "color_type": 4,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/grey-alpha-8bit.png": {
+      "sha256": "2c1b83f3b433c8a6e162b9991b08179ba8683ce30b46b520c1790912d30d4756",
+      "size": 104,
+      "status": "ok",
+      "width": 4,
+      "height": 4,
+      "bit_depth": 8,
+      "color_type": 4,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/iccp-chunk.png": {
+      "sha256": "f625930b0d38918c2fbcd9e2be208ae150890439d44d96e36e8d6c186d5bc735",
+      "size": 248,
+      "status": "ok",
+      "width": 2,
+      "height": 2,
+      "bit_depth": 8,
+      "color_type": 2,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "iCCP",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/ihdr-not-first.png": {
+      "sha256": "0c538bfabb925a496d9922c47d93836259132f69a4d3aecd2cb18ad342edef05",
+      "size": 103,
+      "status": "error",
+      "error": "ihdr_not_first"
+    },
+    "synthetic/ihdr-wrong-length.png": {
+      "sha256": "c39e6afeea048a6f9f1116eee3e465cd4cc6bb2dc19367ebb40a7734f91e51a3",
+      "size": 71,
+      "status": "error",
+      "error": "invalid_ihdr"
+    },
+    "synthetic/interlaced-grey-1bit.png": {
+      "sha256": "7bd4b48ed1cef138387491131c0412be56787aedc461699b8a8df78d1a93761f",
+      "size": 98,
+      "status": "ok",
+      "width": 8,
+      "height": 8,
+      "bit_depth": 1,
+      "color_type": 0,
+      "interlace": 1,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/interlaced-rgb-8bit.png": {
+      "sha256": "54449d30024fad088be43be39c42f596b13372baf06d9cdace672626c101b289",
+      "size": 275,
+      "status": "ok",
+      "width": 8,
+      "height": 8,
+      "bit_depth": 8,
+      "color_type": 2,
+      "interlace": 1,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/invalid-bit-depth.png": {
+      "sha256": "e1f4032b417ad7b271eab9b91d07945b2d883682298bce9aea8c284cd47dadd8",
+      "size": 72,
+      "status": "error",
+      "error": "invalid_ihdr"
+    },
+    "synthetic/invalid-color-type.png": {
+      "sha256": "bf8ddd8117840437e524ae4c53a20c64517e249b7e28108a583a93914954bbfd",
+      "size": 72,
+      "status": "error",
+      "error": "invalid_ihdr"
+    },
+    "synthetic/invalid-compression.png": {
+      "sha256": "b83ed927ae19910561a5a9f2a870f171d8a6652a350429cb5e50e136b0db5425",
+      "size": 72,
+      "status": "error",
+      "error": "invalid_ihdr"
+    },
+    "synthetic/invalid-filter.png": {
+      "sha256": "d921066cb0004f2dffd7d2a2f46b53af4d483640d2e2e5300cb19abd2b0e70f8",
+      "size": 72,
+      "status": "error",
+      "error": "invalid_ihdr"
+    },
+    "synthetic/invalid-iend.png": {
+      "sha256": "8ce2b25263cce0eec8d4e920579f1fc7a237bd212a358bafe8568be0339dc955",
+      "size": 73,
+      "status": "error",
+      "error": "invalid_iend"
+    },
+    "synthetic/invalid-interlace.png": {
+      "sha256": "c4340bcc02db72b281571c9d070b883e231f1f0c0907cd547752e49d21c663a0",
+      "size": 72,
+      "status": "error",
+      "error": "invalid_ihdr"
+    },
+    "synthetic/minimal.png": {
+      "sha256": "d4cf1a76c2e39214f688074d6fc9e30436db36d9e294a98ef6131ab457a879d6",
+      "size": 72,
+      "status": "ok",
+      "width": 1,
+      "height": 1,
+      "bit_depth": 8,
+      "color_type": 2,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/missing-idat.png": {
+      "sha256": "cb9ee84a55dfe3cb7c73189dfce37bc0ccb2dd549f8d83093eff135d12614191",
+      "size": 45,
+      "status": "error",
+      "error": "missing_idat"
+    },
+    "synthetic/missing-iend.png": {
+      "sha256": "ecc3b92b5d19d8101e7e40401006d3c0d3cb36b9bd7d470a8a0e32dd30ce8f1e",
+      "size": 60,
+      "status": "error",
+      "error": "missing_iend"
+    },
+    "synthetic/missing-ihdr.png": {
+      "sha256": "942fe3d5d8ccf0fd68d4223ec65c56e07d324eee766aae2d806123d12ce8d5fc",
+      "size": 20,
+      "status": "error",
+      "error": "missing_ihdr"
+    },
+    "synthetic/missing-plte.png": {
+      "sha256": "22cec07b15d60ce37833539bd83ea6bd91610e94dbff8b038e93e95d0c8e077d",
+      "size": 88,
+      "status": "error",
+      "error": "missing_plte"
+    },
+    "synthetic/multiple-idat.png": {
+      "sha256": "92d36a2f7dd88d39fb770c4f8358624347ad8f76c8d6d2f32ea2b7a2b01ee6cc",
+      "size": 144,
+      "status": "ok",
+      "width": 4,
+      "height": 4,
+      "bit_depth": 8,
+      "color_type": 2,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/noncontiguous-idat.png": {
+      "sha256": "94389d18c6be77c320c41cf084f1a021ef071705cde9ff205f3376670360182e",
+      "size": 123,
+      "status": "error",
+      "error": "noncontiguous_idat"
+    },
+    "synthetic/palette-1bit.png": {
+      "sha256": "28eec24bd39b9fa1235143ef2550c1e553fb3439dceeb61547ebb2df93a98e64",
+      "size": 90,
+      "status": "ok",
+      "width": 8,
+      "height": 2,
+      "bit_depth": 1,
+      "color_type": 3,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "PLTE",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/palette-2bit.png": {
+      "sha256": "5af852a2e63f4a184acae6b10bc80209d11173f508c76ee3683979c0940f8fa8",
+      "size": 96,
+      "status": "ok",
+      "width": 4,
+      "height": 2,
+      "bit_depth": 2,
+      "color_type": 3,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "PLTE",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/palette-4bit.png": {
+      "sha256": "23f604fc9abf10a46103120d17cf237dd6db26bb501be88e12d73de2b9dafe29",
+      "size": 134,
+      "status": "ok",
+      "width": 4,
+      "height": 2,
+      "bit_depth": 4,
+      "color_type": 3,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "PLTE",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/palette-8bit-trns.png": {
+      "sha256": "30113b31ee08293c841996d8e2879397d68d79c2300cbccde4a7f84a19b029e0",
+      "size": 128,
+      "status": "ok",
+      "width": 4,
+      "height": 4,
+      "bit_depth": 8,
+      "color_type": 3,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "PLTE",
+        "tRNS",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/palette-8bit.png": {
+      "sha256": "95365e84d919b2c8639de062fe7f3cef4e47fff428bdc03e9a93dd31d5f6f780",
+      "size": 148,
+      "status": "ok",
+      "width": 4,
+      "height": 4,
+      "bit_depth": 8,
+      "color_type": 3,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "PLTE",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/rgb-16bit.png": {
+      "sha256": "7c7a535c56551cab402629e58285e48fa5f4da73d3d01dba92fd8b2814906fd8",
+      "size": 94,
+      "status": "ok",
+      "width": 2,
+      "height": 2,
+      "bit_depth": 16,
+      "color_type": 2,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/rgb-8bit.png": {
+      "sha256": "f71c0ccacec1895dc7cf54bb507e26fce141345e8a9fa5bc4ce4a2a52e73528b",
+      "size": 120,
+      "status": "ok",
+      "width": 4,
+      "height": 4,
+      "bit_depth": 8,
+      "color_type": 2,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/rgba-16bit.png": {
+      "sha256": "7fdb07b1f12a704e397f8e0aa7bb66a354335266e2d09b375ed8c543efe6d176",
+      "size": 102,
+      "status": "ok",
+      "width": 2,
+      "height": 2,
+      "bit_depth": 16,
+      "color_type": 6,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/rgba-8bit.png": {
+      "sha256": "ddac638872e8a55455350fc42621df5062ce5e66cb12f76d2181f8311be1bfe7",
+      "size": 136,
+      "status": "ok",
+      "width": 4,
+      "height": 4,
+      "bit_depth": 8,
+      "color_type": 6,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/srgb-ancillary.png": {
+      "sha256": "c5f4a6066277e6a62dcd0e269382964a6fa0b3f91c81e7dc4729113a173244f6",
+      "size": 193,
+      "status": "ok",
+      "width": 4,
+      "height": 4,
+      "bit_depth": 8,
+      "color_type": 2,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "gAMA",
+        "cHRM",
+        "sRGB",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/trailing-data.png": {
+      "sha256": "985ec23158ab9a58a283b7e4aaabb06f47d12cb96f68c091fd4c81402a69993d",
+      "size": 73,
+      "status": "error",
+      "error": "trailing_data"
+    },
+    "synthetic/trns-grey.png": {
+      "sha256": "4e21230b451d01a6f69ba1b5b578f5a9667ec506c361894c9eeedd43ddb2f4b7",
+      "size": 102,
+      "status": "ok",
+      "width": 4,
+      "height": 4,
+      "bit_depth": 8,
+      "color_type": 0,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "tRNS",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/trns-rgb.png": {
+      "sha256": "e874be9cd4ecfd8e6779ffb37cbd6152828e98ed4419bb8f823ccf2fb3065c0b",
+      "size": 138,
+      "status": "ok",
+      "width": 4,
+      "height": 4,
+      "bit_depth": 8,
+      "color_type": 2,
+      "interlace": 0,
+      "chunks": [
+        "IHDR",
+        "tRNS",
+        "IDAT",
+        "IEND"
+      ],
+      "frames": 1
+    },
+    "synthetic/truncated-chunk-crc.png": {
+      "sha256": "3b03459905cbad36cb291728cfd8d8d3134faf8635bcb4f8f1b153cd819d2f5f",
+      "size": 58,
+      "status": "error",
+      "error": "truncated_chunk_crc"
+    },
+    "synthetic/truncated-chunk-data.png": {
+      "sha256": "d3b859b930c2c53d5d79d929907206eee0d9b8ff083630ca8d92ba33bd1a4c06",
+      "size": 46,
+      "status": "error",
+      "error": "truncated_chunk_data"
+    },
+    "synthetic/truncated-chunk-header.png": {
+      "sha256": "68b1d9152444494d9e86cdddbb5fc56b4490b8132e4f54eeb4ba579e34a1e9c5",
+      "size": 66,
+      "status": "error",
+      "error": "truncated_chunk_header"
+    },
+    "synthetic/unexpected-plte.png": {
+      "sha256": "7f8f374a5a29fb490b4972ee25ca47d3af3c365839377918eabeb4096bc10bad",
+      "size": 103,
+      "status": "error",
+      "error": "unexpected_plte"
+    },
+    "synthetic/zero-dimension.png": {
+      "sha256": "cc66a6a18e2b8791eaa7de318911acc16a404ce5ec6313eb6e19bcda381efe92",
+      "size": 72,
+      "status": "error",
+      "error": "invalid_ihdr"
+    }
+  }
+}
